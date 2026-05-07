@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Georgia", serif;
+  
+  --color-accent: #facc15;
+  --color-bg-deep: #050505;
+  --color-card-bg: rgba(255, 255, 255, 0.03);
+  --color-card-border: rgba(255, 255, 255, 0.08);
+  --color-border-soft: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-bg-deep text-neutral-200;
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    background: radial-gradient(circle at top right, rgba(250, 204, 21, 0.05), transparent 40%),
+                linear-gradient(135deg, #050505 0%, #0a0a0a 100%);
+  }
+
+  .pill-accent {
+    @apply border border-accent/30 rounded-full px-3 py-1 text-[11px] uppercase tracking-wider text-accent;
+  }
+
+  .card-premium {
+    @apply bg-card-bg border border-card-border rounded-xl p-8 backdrop-blur-sm transition-all duration-300;
+  }
+
+  .faq-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0, 1, 0, 1);
+  }
+
+  .faq-item-active .faq-content {
+    max-height: 500px;
+    transition: all 0.4s cubic-bezier(1, 0, 1, 0);
+  }
+}
